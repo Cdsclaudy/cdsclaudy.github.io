@@ -1,0 +1,45 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# Next.js Build Output
+/.next/
+/out/
+/build
+
+# Production/Static Export Triggers
+*.tsbuildinfo
+next-env.d.ts
+
+# Testing
+/coverage
+
+# Debugging Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Local Environment Variables & Secrets
+.env
+.env*.local
+!.env.example
+
+# Vercel Deployment Metadata
+.vercel
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+*.pem
+
+# IDE / Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

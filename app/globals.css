@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base layer: CSS custom properties & resets ─────────────────────── */
+@layer base {
+  :root {
+    /* Light mode surface & text tokens */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    /* Scrollbar styling — light mode */
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 #f1f5f9;
+  }
+
+  .dark {
+    /* Dark mode surface & text tokens */
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+
+    /* Scrollbar styling — dark mode */
+    scrollbar-color: #334155 #1e293b;
+  }
+
+  /* Smooth scrolling across the entire page */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-900 antialiased;
+    @apply dark:bg-gray-950 dark:text-gray-50;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Visible focus rings — important for keyboard & screen-reader users */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2;
+  }
+
+  /* Heading defaults */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Anchor reset */
+  a {
+    @apply text-inherit no-underline;
+  }
+}
+
+/* ── Utility classes ────────────────────────────────────────────────── */
+@layer utilities {
+  /* Section spacing helper used by all page sections */
+  .section-padding {
+    @apply py-20 px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Max-width container centered */
+  .container-narrow {
+    @apply mx-auto max-w-5xl;
+  }
+
+  /* Section heading style */
+  .section-heading {
+    @apply text-3xl font-bold text-gray-900 dark:text-gray-50 mb-2;
+  }
+
+  /* Decorative underline accent below section headings */
+  .section-heading-underline {
+    @apply h-1 w-16 rounded-full bg-accent mb-10;
+  }
+}

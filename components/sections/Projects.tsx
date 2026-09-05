@@ -1,0 +1,149 @@
+"use client";
+
+/**
+ * Projects.tsx — Project / research showcase cards.
+ *
+ * Each card links to the published Springer chapter.
+ */
+
+import { motion } from "framer-motion";
+import { ExternalLink } from "lucide-react";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+  CardFooter,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+
+interface Project {
+  title: string;
+  description: string;
+  tags: string[];
+  springerUrl: string;
+  venue: string;
+  year: number;
+}
+
+const PROJECTS: Project[] = [
+  {
+    title: "Scalable WIL Feedback Analysis Pipeline",
+    description:
+      "Built a distributed pipeline to analyse student Work Integrated Learning (WIL) feedback at scale. The system combines Apache Kafka for real-time ingestion, BERT for sentiment classification, BART for abstractive summarisation, and GPT-3.5 for actionable insight generation — enabling educators to surface learning trends across thousands of responses.",
+    tags: ["Apache Kafka", "BERT", "BART", "GPT-3.5", "Python", "NLP"],
+    springerUrl: "https://link.springer.com/chapter/10.1007/978-981-96-0201-8_50",
+    venue: "ICONWIL 2024 · Springer",
+    year: 2025,
+  },
+  {
+    title: "Multi-variant Facial Age Progression with GANs",
+    description:
+      "Developed a GAN-based system for realistic facial age progression to assist in missing-persons identification. A genetic algorithm tunes the GAN's hyperparameters across multiple demographic variants, producing age-progressed images that span decades from a single input photo with higher fidelity than prior baselines.",
+    tags: ["GANs", "Genetic Algorithm", "Generative AI", "PyTorch", "Computer Vision"],
+    springerUrl: "https://link.springer.com/chapter/10.1007/978-981-96-4679-1_5",
+    venue: "ERCICA 2024 · Springer",
+    year: 2025,
+  },
+];
+
+const containerVariants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.12 } },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 28 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+};
+
+export default function Projects() {
+  return (
+    <section
+      id="projects"
+      aria-labelledby="projects-heading"
+      className="section-padding bg-gray-50 dark:bg-gray-900/50"
+    >
+      <div className="container-narrow">
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.55 }}
+        >
+          <h2 id="projects-heading" className="section-heading">
+            Projects
+          </h2>
+          <div className="section-heading-underline" aria-hidden="true" />
+        </motion.div>
+
+        {/* Project grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2"
+        >
+          {PROJECTS.map((project, idx) => (
+            <motion.div key={idx} variants={cardVariants}>
+              <Card className="flex h-full flex-col">
+                <CardHeader className="pb-3">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:border-blue-700/50 dark:bg-blue-950/30 dark:text-blue-400">
+                      Published Research
+                    </span>
+                    <span className="text-xs text-gray-400 dark:text-gray-500">
+                      {project.year}
+                    </span>
+                  </div>
+                  <CardTitle className="text-base">{project.title}</CardTitle>
+                  <p className="text-xs font-medium text-accent dark:text-blue-400 mt-1">
+                    {project.venue}
+                  </p>
+                </CardHeader>
+
+                <CardContent className="flex-1">
+                  <CardDescription className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">
+                    {project.description}
+                  </CardDescription>
+
+                  {/* Tech stack */}
+                  <ul
+                    role="list"
+                    aria-label="Technologies used"
+                    className="mt-4 flex flex-wrap gap-1.5"
+                  >
+                    {project.tags.map((tag) => (
+                      <li key={tag}>
+                        <Badge variant="secondary">{tag}</Badge>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+
+                <CardFooter>
+                  <a
+                    href={project.springerUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View "${project.title}" on Springer (opens in new tab)`}
+                    className="w-full"
+                  >
+                    <Button variant="outline" size="sm" className="w-full">
+                      <ExternalLink size={14} aria-hidden="true" />
+                      View on Springer
+                    </Button>
+                  </a>
+                </CardFooter>
+              </Card>
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
