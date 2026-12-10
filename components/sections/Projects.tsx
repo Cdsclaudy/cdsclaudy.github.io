@@ -272,6 +272,23 @@ export default function Projects() {
               <CardFooter><a href="https://github.com/Cdsclaudy/crime-detection-cv" target="_blank" rel="noopener noreferrer" className="w-full"><Button variant="outline" size="sm" className="w-full">View on GitHub <ExternalLink size={14} aria-hidden="true" /></Button></a></CardFooter>
             </Card>
           </motion.div>
+          <motion.div variants={cardVariants}>
+            <Card className="flex h-full flex-col">
+              <CardHeader className="pb-3">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:border-blue-700/50 dark:bg-blue-950/30 dark:text-blue-400">Mobile App</span>
+                  <span className="text-xs text-gray-400 dark:text-gray-500">Flutter · Dart · PocketBase</span>
+                </div>
+                <CardTitle className="text-base">Competitive Programming Collaborator</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1">
+                <CardDescription className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">A Flutter app for discovering live programming contests and connecting programmers with recruiters. Users can create role-specific profiles, explore programmer profiles, and open LinkedIn pages, with contest listings fetched from Kontests.net.</CardDescription>
+                <ul role="list" aria-label="Technologies used" className="mt-4 flex flex-wrap gap-1.5">{["Flutter", "Dart", "PocketBase", "REST API", "Android"].map(tag => <li key={tag}><Badge variant="secondary">{tag}</Badge></li>)}</ul>
+                <p className="mt-4 text-xs leading-relaxed text-gray-500 dark:text-gray-400">Portfolio prototype; authentication and account handling need further hardening before production use.</p>
+              </CardContent>
+              <CardFooter><a href="https://github.com/Cdsclaudy/competitive-programming-collaborator-app" target="_blank" rel="noopener noreferrer" className="w-full"><Button variant="outline" size="sm" className="w-full">View on GitHub <ExternalLink size={14} aria-hidden="true" /></Button></a></CardFooter>
+            </Card>
+          </motion.div>
         </motion.div>
       </div>
     </section>
