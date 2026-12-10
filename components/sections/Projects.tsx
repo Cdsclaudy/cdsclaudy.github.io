@@ -223,6 +223,22 @@ export default function Projects() {
               <CardFooter><a href="https://github.com/Cdsclaudy/2-by-3-frequency-divider" target="_blank" rel="noopener noreferrer" className="w-full"><Button variant="outline" size="sm" className="w-full">View on GitHub <ExternalLink size={14} aria-hidden="true" /></Button></a></CardFooter>
             </Card>
           </motion.div>
+          <motion.div variants={cardVariants}>
+            <Card className="flex h-full flex-col">
+              <CardHeader className="pb-3">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:border-blue-700/50 dark:bg-blue-950/30 dark:text-blue-400">Embedded Systems Project</span>
+                  <span className="text-xs text-gray-400 dark:text-gray-500">Arduino · C++</span>
+                </div>
+                <CardTitle className="text-base">Arduino Car Safety System</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1">
+                <CardDescription className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">An Arduino-based safety monitor that uses flame, water, ultrasonic, and motion sensors to detect hazards, display alerts on an LCD, and signal for help with an SOS LED.</CardDescription>
+                <ul role="list" aria-label="Technologies used" className="mt-4 flex flex-wrap gap-1.5">{["Arduino", "Embedded Systems", "Sensors", "C++"].map(tag => <li key={tag}><Badge variant="secondary">{tag}</Badge></li>)}</ul>
+              </CardContent>
+              <CardFooter><a href="https://github.com/Cdsclaudy/CarSafetySystem" target="_blank" rel="noopener noreferrer" className="w-full"><Button variant="outline" size="sm" className="w-full">View on GitHub <ExternalLink size={14} aria-hidden="true" /></Button></a></CardFooter>
+            </Card>
+          </motion.div>
         </motion.div>
       </div>
     </section>
