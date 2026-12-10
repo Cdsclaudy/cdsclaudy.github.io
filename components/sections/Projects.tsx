@@ -239,6 +239,39 @@ export default function Projects() {
               <CardFooter><a href="https://github.com/Cdsclaudy/CarSafetySystem" target="_blank" rel="noopener noreferrer" className="w-full"><Button variant="outline" size="sm" className="w-full">View on GitHub <ExternalLink size={14} aria-hidden="true" /></Button></a></CardFooter>
             </Card>
           </motion.div>
+          <motion.div variants={cardVariants}>
+            <Card className="flex h-full flex-col">
+              <CardHeader className="pb-3">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:border-blue-700/50 dark:bg-blue-950/30 dark:text-blue-400">Full Stack Project</span>
+                  <span className="text-xs text-gray-400 dark:text-gray-500">React · Node.js · MySQL</span>
+                </div>
+                <CardTitle className="text-base">Food Delivery Platform</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1">
+                <CardDescription className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">A full-stack ordering platform that connects customers, restaurants, and delivery partners. Customers can browse menus and track orders, while restaurant partners manage dishes and incoming requests through a React interface and Express API backed by MySQL.</CardDescription>
+                <ul role="list" aria-label="Technologies used" className="mt-4 flex flex-wrap gap-1.5">{["React", "Node.js", "Express", "MySQL", "REST API"].map(tag => <li key={tag}><Badge variant="secondary">{tag}</Badge></li>)}</ul>
+              </CardContent>
+              <CardFooter><a href="https://github.com/Cdsclaudy/food-delivery-site-fullstack" target="_blank" rel="noopener noreferrer" className="w-full"><Button variant="outline" size="sm" className="w-full">View on GitHub <ExternalLink size={14} aria-hidden="true" /></Button></a></CardFooter>
+            </Card>
+          </motion.div>
+          <motion.div variants={cardVariants}>
+            <Card className="flex h-full flex-col">
+              <CardHeader className="pb-3">
+                <div className="mb-2 flex items-center justify-between gap-2">
+                  <span className="inline-flex rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:border-amber-700/50 dark:bg-amber-950/30 dark:text-amber-400">18+ · Educational Prototype</span>
+                  <span className="text-xs text-gray-400 dark:text-gray-500">Python · TensorFlow · PyQt</span>
+                </div>
+                <CardTitle className="text-base">Video Anomaly Detection Prototype</CardTitle>
+              </CardHeader>
+              <CardContent className="flex-1">
+                <CardDescription className="text-sm leading-relaxed text-gray-600 dark:text-gray-400">An educational computer-vision project with DenseNet training notebooks and a desktop demo for classifying video frames into anomaly categories.</CardDescription>
+                <ul role="list" aria-label="Technologies used" className="mt-4 flex flex-wrap gap-1.5">{["Python", "TensorFlow", "DenseNet", "Computer Vision", "PyQt"].map(tag => <li key={tag}><Badge variant="secondary">{tag}</Badge></li>)}</ul>
+                <p className="mt-4 rounded-md border border-amber-300/70 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-900 dark:border-amber-700/50 dark:bg-amber-950/20 dark:text-amber-200"><strong>18+ only.</strong> Experimental and may produce inaccurate or biased results. Not a reliable crime detector; never treat its output as evidence or the sole basis for surveillance, safety, legal, or emergency decisions.</p>
+              </CardContent>
+              <CardFooter><a href="https://github.com/Cdsclaudy/crime-detection-cv" target="_blank" rel="noopener noreferrer" className="w-full"><Button variant="outline" size="sm" className="w-full">View on GitHub <ExternalLink size={14} aria-hidden="true" /></Button></a></CardFooter>
+            </Card>
+          </motion.div>
         </motion.div>
       </div>
     </section>
